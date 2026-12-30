@@ -96,6 +96,16 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
 }
 
 img {
@@ -1373,6 +1383,11 @@ button {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--crimson);
+}
+
+.field-optional {
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .field input,

@@ -4,7 +4,7 @@ Single-page, 3D animated product landing page for **Natural by Ridyham — Hibis
 
 ## Features
 
-- **3D Interactive Pouch Showcase:** Mouse-tilt parallax, ambient depth shadow, and Front / Back 3D flip toggle (`assets/hibiscus-front.jpg` & `assets/hibiscus-rear.jpg`).
+- **3D Interactive Pouch Showcase:** Mouse-tilt parallax, ambient depth shadow, and Front / Back 3D flip toggle (`assets/hibiscus-front.webp` & `assets/hibiscus-rear.webp`).
 - **Exact Packaging Typography:** Self-hosted `@font-face` rules for `Argentum Sans`, `Lullabies Text`, `Blandford Free`, and `Comic Bold` from `assets/fonts/`.
 - **Hibiscus Crimson & Blush Palette:** Adapted to deep hibiscus crimson (`#9E2A3B` / `#7A1C2B`), blush rose (`#F7ECEE`), and warm cream (`#FFFDFC`).
 - **Interactive 5-Step Brewing Ritual:** Step-by-step timeline synced with an animated ruby-red infusion cup preview.
@@ -18,12 +18,13 @@ hibiscusflower/
 ├── index.html
 ├── styles.css
 ├── script.js
+├── _headers
 ├── .gitignore
 ├── README.md
 └── assets/
-    ├── hibiscus-front.jpg
-    ├── hibiscus-rear.jpg
-    ├── logo.png
+    ├── hibiscus-front.webp
+    ├── hibiscus-rear.webp
+    ├── logo.webp
     └── fonts/
         ├── ArgentumSans[wght].ttf
         ├── Blandford Free.ttf

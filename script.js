@@ -128,6 +128,11 @@
   ---------------------------------------------------------- */
   const revealItems = document.querySelectorAll(".reveal-up, .reveal-tilt");
 
+  revealItems.forEach((el) => {
+    const delay = el.getAttribute("data-delay");
+    if (delay) el.style.setProperty("--delay", delay);
+  });
+
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -310,4 +315,46 @@
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
   }
+
+  /* ----------------------------------------------------------
+     6. Copy / Paste / Right-Click Deterrents
+     (Allows typing/editing inside form inputs only)
+  ---------------------------------------------------------- */
+  const isFormField = (target) =>
+    target instanceof HTMLElement &&
+    (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+
+  document.addEventListener("contextmenu", (event) => {
+    if (!isFormField(event.target)) event.preventDefault();
+  });
+
+  ["copy", "cut", "paste", "dragstart"].forEach((evtName) => {
+    document.addEventListener(evtName, (event) => {
+      if (!isFormField(event.target)) event.preventDefault();
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+    const ctrlOrMeta = event.ctrlKey || event.metaKey;
+
+    if (event.key === "F12") {
+      event.preventDefault();
+      return;
+    }
+
+    if (ctrlOrMeta && event.shiftKey && ["i", "j", "c"].includes(key)) {
+      event.preventDefault();
+      return;
+    }
+
+    if (ctrlOrMeta && ["u", "s", "p"].includes(key)) {
+      event.preventDefault();
+      return;
+    }
+
+    if (ctrlOrMeta && ["c", "x", "v", "a"].includes(key) && !isFormField(event.target)) {
+      event.preventDefault();
+    }
+  });
 })();
