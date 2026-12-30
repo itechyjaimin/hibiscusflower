@@ -168,6 +168,44 @@ button {
   filter: blur(var(--blur, 0px));
 }
 
+.hibiscus-bloom {
+  position: absolute;
+  bottom: -70px;
+  width: var(--size, 36px);
+  height: var(--size, 36px);
+  opacity: 0;
+  animation: hibiscusFloat var(--dur, 22s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+  filter: blur(var(--blur, 0px));
+}
+
+.hibiscus-bloom svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes hibiscusFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--max-opacity, 0.34);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 70px) * 0.5), -55vh, 0) rotate(calc(var(--spin, 180deg) * 0.5)) scale(1.04);
+  }
+  85% {
+    opacity: var(--max-opacity, 0.28);
+  }
+  100% {
+    transform: translate3d(var(--drift, 70px), -114vh, 0) rotate(var(--spin, 180deg)) scale(0.92);
+    opacity: 0;
+  }
+}
+
 @keyframes petalFloat {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
@@ -1190,6 +1228,24 @@ button {
   letter-spacing: 0.04em;
 }
 
+.weight-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.weight-pills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--blush);
+  border: 1px solid rgba(158, 42, 59, 0.2);
+  color: var(--crimson);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
 .specs-divider {
   width: 1px;
   background: linear-gradient(180deg, transparent, rgba(158, 42, 59, 0.2), transparent);
@@ -1688,11 +1744,13 @@ button {
   .pouch-shadow,
   .ring-outer,
   .petal,
+  .hibiscus-bloom,
   .cup-steam span {
     animation: none !important;
   }
 
-  .petal {
+  .petal,
+  .hibiscus-bloom {
     display: none;
   }
 

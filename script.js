@@ -88,12 +88,72 @@
   }
 
   /* ----------------------------------------------------------
-     2. Floating Ambient Botanical Petals
+     2. Floating Ambient Hibiscus Flowers & Petals
   ---------------------------------------------------------- */
   const petalLayer = document.getElementById("ambientPetals");
   if (petalLayer && !prefersReducedMotion) {
-    const petalCount = window.innerWidth < 680 ? 10 : 18;
+    const isMobile = window.innerWidth < 680;
+    const petalCount = isMobile ? 8 : 14;
+    const bloomCount = isMobile ? 5 : 9;
     const fragment = document.createDocumentFragment();
+
+    const createHibiscusSvg = () => {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 64 64");
+      svg.setAttribute("aria-hidden", "true");
+
+      const petalAngles = [0, 72, 144, 216, 288];
+      petalAngles.forEach((angle) => {
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", "M32 32 C22 20, 22 6, 32 5 C42 6, 42 20, 32 32 Z");
+        path.setAttribute("fill", "rgba(158, 42, 59, 0.34)");
+        path.setAttribute("transform", `rotate(${angle} 32 32)`);
+        svg.appendChild(path);
+      });
+
+      const center = document.createElementNS(ns, "circle");
+      center.setAttribute("cx", "32");
+      center.setAttribute("cy", "32");
+      center.setAttribute("r", "4.2");
+      center.setAttribute("fill", "rgba(122, 28, 43, 0.45)");
+      svg.appendChild(center);
+
+      const stamen = document.createElementNS(ns, "circle");
+      stamen.setAttribute("cx", "32");
+      stamen.setAttribute("cy", "32");
+      stamen.setAttribute("r", "2.1");
+      stamen.setAttribute("fill", "rgba(232, 184, 109, 0.72)");
+      svg.appendChild(stamen);
+
+      return svg;
+    };
+
+    for (let i = 0; i < bloomCount; i += 1) {
+      const bloom = document.createElement("span");
+      bloom.className = "hibiscus-bloom";
+
+      const size = 28 + Math.random() * 24;
+      const left = Math.random() * 100;
+      const duration = 18 + Math.random() * 14;
+      const delay = -Math.random() * 24;
+      const drift = (Math.random() - 0.5) * 140;
+      const spin = (Math.random() > 0.5 ? 1 : -1) * (120 + Math.random() * 180);
+      const opacity = 0.24 + Math.random() * 0.22;
+      const blur = Math.random() > 0.7 ? 1 : 0;
+
+      bloom.style.left = `${left}%`;
+      bloom.style.setProperty("--size", `${size.toFixed(1)}px`);
+      bloom.style.setProperty("--dur", `${duration.toFixed(1)}s`);
+      bloom.style.setProperty("--delay", `${delay.toFixed(1)}s`);
+      bloom.style.setProperty("--drift", `${drift.toFixed(0)}px`);
+      bloom.style.setProperty("--spin", `${spin.toFixed(0)}deg`);
+      bloom.style.setProperty("--max-opacity", opacity.toFixed(2));
+      bloom.style.setProperty("--blur", `${blur}px`);
+      bloom.appendChild(createHibiscusSvg());
+
+      fragment.appendChild(bloom);
+    }
 
     for (let i = 0; i < petalCount; i += 1) {
       const petal = document.createElement("span");
@@ -305,7 +365,7 @@
       }
 
       const emailLine = email ? `\nEmail: ${email}` : "";
-      const composedText = `Hi, I am ${name}.${emailLine}\nI would like to enquire about Natural by Ridyham Hibiscus Flower Tea (200g).\n\n${message}`;
+      const composedText = `Hi, I am ${name}.${emailLine}\nI would like to enquire about Natural by Ridyham Hibiscus Flower Tea.\n\n${message}`;
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(composedText)}`;
 
       if (formFeedback) {
