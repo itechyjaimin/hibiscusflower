@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Master Customization Studio — Natural by Ridyham (Hibiscus)</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <link rel="stylesheet" href="master.css">
+</head>
+<body>
+  <header class="master-header">
+    <div class="container header-row">
+      <a href="index.html" class="brand-lockup" aria-label="Back to landing page">
+        <img src="assets/logo.webp" alt="Natural by Ridyham logo" width="36" height="36" draggable="false">
+        <span class="brand-label">
+          <strong>Natural by Ridyham</strong>
+          <small>Master Customization Studio • Hibiscus</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Open Live Page</a>
+        <button type="button" class="btn btn-danger hidden" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container master-main">
+    <!-- Login Gate -->
+    <section class="card login-card" id="loginView" aria-labelledby="loginTitle">
+      <div class="login-brand">
+        <img src="assets/logo.webp" alt="Natural by Ridyham logo" width="58" height="58" draggable="false">
+        <span class="tag">Protected Editor</span>
+      </div>
+      <h1 id="loginTitle">Master Login</h1>
+      <p class="muted">
+        Enter your owner passphrase to customize colors, text, contact details, and sections live.
+      </p>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Passphrase</span>
+          <input
+            type="password"
+            id="passphraseInput"
+            autocomplete="current-password"
+            placeholder="Enter passphrase"
+            maxlength="64"
+            required
+          >
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Unlock Customizer</button>
+        <p class="status-msg" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="security-note">
+        <strong>Static Hosting Note:</strong> Static Workers/Pages have no server auth by default, so this SHA-256 gate is a client-side preview lock. For true unbypassable authentication, enable <strong>Cloudflare Access (Zero Trust)</strong> in front of <code>master.html</code>.
+      </div>
+    </section>
+
+    <!-- Live Customization Studio -->
+    <section class="hidden studio-shell" id="dashboardView" aria-labelledby="studioTitle">
+      <div class="studio-topbar">
+        <div>
+          <span class="tag">Live Customizer</span>
+          <h1 id="studioTitle">Customize Hibiscus Landing Page</h1>
+        </div>
+        <div class="studio-actions">
+          <span class="session-pill" id="sessionTimer">Session active</span>
+          <button type="button" class="btn btn-outline" id="resetBtn">Reset Defaults</button>
+          <button type="button" class="btn btn-outline" id="exportBtn">Export JSON</button>
+          <button type="button" class="btn btn-outline" id="saveBtn">Save Preview</button>
+          <button type="button" class="btn btn-primary" id="publishLiveBtn">Publish Live (Cloudflare)</button>
+        </div>
+      </div>
+
+      <p class="status-bar" id="studioStatus" role="status" aria-live="polite">
+        Edit any field below to preview changes live. Click <strong>Save Preview</strong> to keep them in this browser, or <strong>Export JSON</strong> and push <code>site-config.json</code> to GitHub to update everyone's view.
+      </p>
+
+      <div class="studio-grid">
+        <!-- Left Editor Panel -->
+        <aside class="card editor-panel">
+          <div class="tab-bar" role="tablist" aria-label="Customization sections">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="brand">Branding &amp; Colors</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hero">Hero Copy</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact &amp; Specs</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sections">Sections</button>
+            <button type="button" class="tab-btn tab-btn-full" role="tab" aria-selected="false" data-tab="enquiries">
+              Enquiries <span class="count-badge" id="enquiryCountBadge">0</span>
+            </button>
+          </div>
+
+          <form id="customizerForm" novalidate>
+            <!-- Tab 1: Branding & Colors -->
+            <div class="tab-pane" data-pane="brand">
+              <label class="field">
+                <span>Brand Name</span>
+                <input type="text" data-key="brandName" maxlength="60">
+              </label>
+              <label class="field">
+                <span>Organic Badge Text</span>
+                <input type="text" data-key="organicTag" maxlength="50">
+              </label>
+
+              <div class="color-grid">
+                <label class="color-field">
+                  <span>Primary Crimson</span>
+                  <div class="color-input-row">
+                    <input type="color" data-key="primaryColor">
+                    <input type="text" data-hex-for="primaryColor" maxlength="7">
+                  </div>
+                </label>
+
+                <label class="color-field">
+                  <span>Blush Rose Tint</span>
+                  <div class="color-input-row">
+                    <input type="color" data-key="blushColor">
+                    <input type="text" data-hex-for="blushColor" maxlength="7">
+                  </div>
+                </label>
+
+                <label class="color-field">
+                  <span>Background</span>
+                  <div class="color-input-row">
+                    <input type="color" data-key="bgColor">
+                    <input type="text" data-hex-for="bgColor" maxlength="7">
+                  </div>
+                </label>
+
+                <label class="color-field">
+                  <span>Text Charcoal</span>
+                  <div class="color-input-row">
+                    <input type="color" data-key="inkColor">
+                    <input type="text" data-hex-for="inkColor" maxlength="7">
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Tab 2: Hero Copy -->
+            <div class="tab-pane hidden" data-pane="hero">
+              <label class="field">
+                <span>Headline Line 1</span>
+                <input type="text" data-key="headlineTop" maxlength="50">
+              </label>
+              <label class="field">
+                <span>Headline Line 2 (Highlight)</span>
+                <input type="text" data-key="headlineAccent" maxlength="50">
+              </label>
+              <label class="field">
+                <span>Subheadline</span>
+                <input type="text" data-key="subtitle" maxlength="140">
+              </label>
+              <label class="field">
+                <span>Intro Paragraph</span>
+                <textarea rows="4" data-key="intro" maxlength="320"></textarea>
+              </label>
+              <label class="field">
+                <span>Default WhatsApp Message</span>
+                <textarea rows="2" data-key="whatsappMessage" maxlength="240"></textarea>
+              </label>
+            </div>
+
+            <!-- Tab 3: Contact & Specs -->
+            <div class="tab-pane hidden" data-pane="contact">
+              <div class="two-col">
+                <label class="field">
+                  <span>WhatsApp Number (digits only)</span>
+                  <input type="text" data-key="whatsappNumber" maxlength="15" placeholder="919898583789">
+                </label>
+                <label class="field">
+                  <span>Display Phone</span>
+                  <input type="text" data-key="whatsappDisplay" maxlength="30" placeholder="+91 9898583789">
+                </label>
+              </div>
+              <label class="field">
+                <span>Primary Email</span>
+                <input type="email" data-key="emailPrimary" maxlength="120">
+              </label>
+              <label class="field">
+                <span>Secondary Email</span>
+                <input type="email" data-key="emailSecondary" maxlength="120">
+              </label>
+              <div class="two-col">
+                <label class="field">
+                  <span>Website URL</span>
+                  <input type="url" data-key="websiteUrl" maxlength="140">
+                </label>
+                <label class="field">
+                  <span>Website Display</span>
+                  <input type="text" data-key="websiteDisplay" maxlength="100">
+                </label>
+              </div>
+              <div class="two-col">
+                <label class="field">
+                  <span>Available Weights</span>
+                  <input type="text" data-key="availableWeights" maxlength="60" placeholder="100g, 200g, 500g">
+                </label>
+                <label class="field">
+                  <span>FSSAI Lic. No.</span>
+                  <input type="text" data-key="fssai" maxlength="30">
+                </label>
+              </div>
+              <label class="field">
+                <span>Ingredients</span>
+                <input type="text" data-key="ingredients" maxlength="120">
+              </label>
+              <label class="field">
+                <span>Best Before</span>
+                <input type="text" data-key="bestBefore" maxlength="100">
+              </label>
+              <label class="field">
+                <span>Storage Instructions</span>
+                <input type="text" data-key="storage" maxlength="100">
+              </label>
+              <label class="field">
+                <span>Packed &amp; Marketed By</span>
+                <input type="text" data-key="companyName" maxlength="80">
+              </label>
+            </div>
+
+            <!-- Tab 4: Section Visibility -->
+            <div class="tab-pane hidden" data-pane="sections">
+              <p class="muted">Toggle which sections appear on the single-page landing site.</p>
+              <label class="switch-row">
+                <span>Product Benefits Grid</span>
+                <input type="checkbox" data-key="showBenefits">
+              </label>
+              <label class="switch-row">
+                <span>How to Brew (5-Step Timeline)</span>
+                <input type="checkbox" data-key="showBrew">
+              </label>
+              <label class="switch-row">
+                <span>Product Info &amp; Nutrition Specs</span>
+                <input type="checkbox" data-key="showSpecs">
+              </label>
+              <label class="switch-row">
+                <span>Direct Message / Enquiry Form</span>
+                <input type="checkbox" data-key="showEnquiry">
+              </label>
+              <label class="switch-row">
+                <span>Floating WhatsApp Button</span>
+                <input type="checkbox" data-key="showFloatingWa">
+              </label>
+
+              <div class="publish-box">
+                <strong>How to make changes live for everyone:</strong>
+                <ol>
+                  <li>Click <strong>Export JSON</strong> at the top.</li>
+                  <li>Replace <code>site-config.json</code> in your GitHub repo folder.</li>
+                  <li>Commit &amp; push to <code>main</code> — Cloudflare updates automatically!</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Tab 5: Saved Enquiries / Contacts List -->
+            <div class="tab-pane hidden" data-pane="enquiries">
+              <div class="enquiry-toolbar">
+                <strong>Saved Contacts</strong>
+                <div class="enquiry-toolbar-actions">
+                  <button type="button" class="dev-btn" id="refreshEnquiriesBtn">Refresh</button>
+                  <button type="button" class="dev-btn" id="exportCsvBtn">Export CSV</button>
+                  <button type="button" class="dev-btn dev-btn-danger" id="clearEnquiriesBtn">Clear</button>
+                </div>
+              </div>
+
+              <div class="enquiry-list" id="enquiryList" aria-live="polite"></div>
+
+              <div class="publish-box">
+                <strong>Local &amp; Cloud Storage:</strong> Enquiries submitted via the WhatsApp form are saved locally in this browser (and sync with <code>/api/enquiries</code> when a Cloudflare KV binding is attached).
+              </div>
+
+              <label class="field field-spaced">
+                <span>Cloudflare Admin Token <small class="field-optional">(optional)</small></span>
+                <input type="password" id="adminTokenInput" autocomplete="off" placeholder="Optional API token for Publish/Enquiries">
+              </label>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Right Live Preview -->
+        <section class="preview-panel card" aria-label="Live landing page preview">
+          <div class="preview-bar">
+            <strong>Live Preview</strong>
+            <div class="device-toggle" role="group" aria-label="Preview viewport">
+              <button type="button" class="dev-btn is-active" data-view="desktop">Desktop</button>
+              <button type="button" class="dev-btn" data-view="mobile">Mobile</button>
+              <button type="button" class="dev-btn" id="refreshPreviewBtn">Reload</button>
+            </div>
+          </div>
+          <div class="iframe-wrap" id="iframeWrap">
+            <iframe id="previewFrame" src="index.html" title="Live preview of Natural by Ridyham Hibiscus Flower Tea landing page"></iframe>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="master.js"></script>
+</body>
+</html>

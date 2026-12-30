@@ -334,11 +334,36 @@
       .trim()
       .slice(0, maxLen);
 
+  const ENQUIRIES_KEY = "nbr_hibiscus_enquiries_v1";
   const whatsappForm = document.getElementById("whatsappForm");
   const senderName = document.getElementById("senderName");
   const senderEmail = document.getElementById("senderEmail");
   const senderMessage = document.getElementById("senderMessage");
   const formFeedback = document.getElementById("formFeedback");
+
+  const saveEnquiry = (entry) => {
+    try {
+      const existing = JSON.parse(localStorage.getItem(ENQUIRIES_KEY) || "[]");
+      const list = Array.isArray(existing) ? existing : [];
+      list.unshift(entry);
+      localStorage.setItem(ENQUIRIES_KEY, JSON.stringify(list.slice(0, 200)));
+    } catch {
+      /* ignore storage errors */
+    }
+
+    try {
+      fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(entry),
+        keepalive: true
+      }).catch(() => {
+        /* local preview without KV—already stored locally */
+      });
+    } catch {
+      /* ignore */
+    }
+  };
 
   if (whatsappForm && senderName && senderMessage) {
     whatsappForm.addEventListener("submit", (event) => {
@@ -363,6 +388,14 @@
         senderEmail.focus();
         return;
       }
+
+      saveEnquiry({
+        id: `${Date.now()}`,
+        name,
+        email,
+        message,
+        createdAt: new Date().toISOString()
+      });
 
       const emailLine = email ? `\nEmail: ${email}` : "";
       const composedText = `Hi, I am ${name}.${emailLine}\nI would like to enquire about Natural by Ridyham Hibiscus Flower Tea.\n\n${message}`;
