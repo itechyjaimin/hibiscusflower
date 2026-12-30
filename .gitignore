@@ -4,4 +4,5 @@ desktop.ini
 *.log
 .vscode/
 .idea/
+.wrangler/
 node_modules/
